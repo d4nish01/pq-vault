@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pq-vault"
+version = "0.1.0"
+description = "Hybrid post-quantum secret vault and token service"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=51.0",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "argon2-cffi>=23.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+pq-vault = "pq_vault.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pq_vault*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
